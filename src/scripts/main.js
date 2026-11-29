@@ -48,9 +48,8 @@ window.addEventListener('pageshow', function (e) {
 
   // --- Moving between folds (arrow button and arrow keys) ---------------------------------------
   // A fold can be taller than the window (folds keep a 1350:800 shape, windows are usually wider), so
-  // inside a fold we page through it first and only then move to the next one. The scroll is animated
-  // by hand with snapping switched off meanwhile: with mandatory snapping, the browser pulls a smooth
-  // scroll that ends inside a tall fold back to the start of that fold.
+  // inside a fold we page through it first and only then move to the next one. The page itself scrolls
+  // freely; only the arrow button and the arrow keys glide fold by fold.
   var frame = null;
   var target = null;
 
@@ -63,7 +62,6 @@ window.addEventListener('pageshow', function (e) {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
     target = null;
-    snap.style.scrollSnapType = '';
   }
   function animateTo(top) {
     var max = snap.scrollHeight - snap.clientHeight;
@@ -71,7 +69,6 @@ window.addEventListener('pageshow', function (e) {
     var from = snap.scrollTop;
     if (frame !== null) cancelAnimationFrame(frame);
     target = to;
-    snap.style.scrollSnapType = 'none';
     var distance = to - from;
     var duration = reduce.matches ? 0 : Math.min(900, 350 + Math.abs(distance) * 0.35);
     var start = performance.now();
@@ -84,7 +81,6 @@ window.addEventListener('pageshow', function (e) {
       } else {
         frame = null;
         target = null;
-        snap.style.scrollSnapType = '';
       }
     }
     frame = requestAnimationFrame(tick);

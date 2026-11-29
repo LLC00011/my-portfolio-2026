@@ -26,7 +26,9 @@ function dropUnusedOriginals() {
 }
 
 // Keep the existing URLs (index.html, pme.html, ...) so links and bookmarks keep working.
+// Netlify exposes the site's address as URL while building; with it, canonical and social image links become absolute.
 export default defineConfig({
+  ...(process.env.URL ? { site: process.env.URL } : {}),
   build: { format: 'file' },
   trailingSlash: 'ignore',
   integrations: [dropUnusedOriginals()],

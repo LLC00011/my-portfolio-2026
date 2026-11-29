@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
 import Pill from '../components/Pill.astro';
+
+// Social sharing image: one of the assets, cropped to 1200 x 630
+const assets = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,png}');
 
 interface Props {
   title: string;
@@ -9,8 +13,16 @@ interface Props {
   next?: { href: string; label: string };
   lang?: string;
   noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
 }
-const { title, description, current, next, lang = 'en', noindex = false } = Astro.props;
+const { title, description, current, next, lang = 'en', noindex = false, image = 'pme-hero', imageAlt = title } = Astro.props;
+const load = assets[`../assets/${image}.jpg`] ?? assets[`../assets/${image}.png`];
+if (!load) throw new Error(`Image not found: ${image}`);
+const og = await getImage({ src: (await load()).default, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 80 });
+// Absolute links need the site address (set from Netlify's URL at build time); locally they stay root-relative.
+const abs = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const canonical = Astro.site ? abs(Astro.url.pathname.replace(/index\.html$/, '')) : undefined;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -19,6 +31,24 @@ const { title, description, current, next, lang = 'en', noindex = false } = Astr
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
+<meta name="author" content="Lasse Lakela">
+<meta name="theme-color" content="#FAFAFA">
+{canonical && <link rel="canonical" href={canonical}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lasse Lakela – Portfolio 2026">
+<meta property="og:locale" content={lang === 'fi' ? 'fi_FI' : 'en_US'}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+{canonical && <meta property="og:url" content={canonical}>}
+<meta property="og:image" content={abs(og.src)}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={imageAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={abs(og.src)}>
+<meta name="twitter:image:alt" content={imageAlt}>
 {noindex && <meta name="robots" content="noindex, nofollow">}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">

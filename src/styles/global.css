@@ -255,7 +255,7 @@ img.ab{width:100% !important}
 .lab{font-size:calc(14 * var(--u))}
 .sub{font-size:calc(12 * var(--u))}
 .q{font-size:calc(16 * var(--u));line-height:1.5}
-.matrix{position:static;height:auto;display:flex;flex-direction:column;gap:calc(16 * var(--u));padding:calc(32 * var(--u)) calc(24 * var(--u)) calc(110 * var(--u))}
+.matrix{position:static;box-sizing:border-box;height:auto;display:flex;flex-direction:column;gap:calc(16 * var(--u));padding:calc(32 * var(--u)) calc(24 * var(--u)) calc(110 * var(--u))}
 .qbox{position:relative;left:auto !important;top:auto !important;width:100%;height:auto;display:flex;gap:calc(16 * var(--u));padding:calc(20 * var(--u));align-items:flex-start}
 .qbox img{position:static;flex:none;width:calc(72 * var(--u));height:calc(72 * var(--u))}
 .qbox .qt{position:static;width:auto}
